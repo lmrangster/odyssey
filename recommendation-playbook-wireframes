@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odyssey Recommendation Playbook - Wireframes</title>
+<style>
+/* ============================================================
+   ODYSSEY DESIGN SYSTEM TOKENS
+   From DESIGN_SYSTEM.md (2026-05-13)
+   Two surfaces: Portal (green) and Marketplace (black)
+   ============================================================ */
+:root {
+  /* Portal */
+  --portal-green: #2B6E4F;
+  --portal-green-dark: #1E4D38;
+  --portal-green-light: #E8F5EE;
+  --portal-white: #FFFFFF;
+  --portal-gray-bg: #F7F8FA;
+  --portal-border: #E2E8F0;
+  --portal-text-heading: #1A202C;
+  --portal-text-body: #4A5568;
+  --portal-text-muted: #A0AEC0;
+  --portal-text-label: #718096;
+  --portal-link: #2B6E4F;
+
+  /* Marketplace */
+  --mkt-black: #1A1A1A;
+  --mkt-blue: #2196F3;
+  --mkt-white: #FFFFFF;
+  --mkt-green-price: #22C55E;
+  --mkt-text-heading: #1A202C;
+  --mkt-text-body: #4A5568;
+  --mkt-text-muted: #9CA3AF;
+
+  /* Status */
+  --status-approved-bg: #E8F5EE;
+  --status-approved-text: #22C55E;
+  --status-pending-bg: #FEF9C3;
+  --status-pending-text: #CA8A04;
+
+  /* Shared */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 16px;
+
+  /* Annotation */
+  --anno-bg: #FFF7ED;
+  --anno-border: #ED8936;
+  --anno-text: #9A3412;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Inter, "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--portal-gray-bg);
+  color: var(--portal-text-body);
+  line-height: 1.55;
+}
+
+/* ---- Page header ---- */
+.page-header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+}
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--portal-text-heading);
+  margin-bottom: 4px;
+}
+.page-header .subtitle {
+  font-size: 14px;
+  color: var(--portal-text-body);
+  margin-bottom: 24px;
+}
+
+/* ---- Spec bar ---- */
+.spec-bar {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+.spec-item {
+  background: var(--portal-white);
+  border: 1px solid var(--portal-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+}
+.spec-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--portal-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+.spec-value {
+  font-size: 13px;
+  color: var(--portal-text-heading);
+  font-weight: 600;
+}
+
+/* ---- Flow strip ---- */
+.flow-strip {
+  max-width: 960px;
+  margin: 0 auto 24px;
+  padding: 0 24px;
+}
+.flow-inner {
+  background: var(--portal-white);
+  border: 1px solid var(--portal-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+}
+.flow-inner h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--portal-text-label);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 12px;
+}
+.flow-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.flow-node {
+  font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px;
+  cursor: pointer; transition: opacity .15s; white-space: nowrap;
+}
+.flow-node:hover { opacity: .8; }
+.flow-node.portal { background: var(--portal-green-light); color: var(--portal-green); }
+.flow-node.mkt { background: #F1F5F9; color: var(--mkt-black); }
+.flow-arrow { color: var(--portal-text-muted); font-size: 14px; }
+.flow-legend {
+  margin-top: 6px; display: flex; gap: 16px; font-size: 11px; color: var(--portal-text-muted);
+}
+.flow-legend-dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  vertical-align: -1px; margin-right: 4px;
+}
+
+/* ---- Screen nav ---- */
+.screen-nav {
+  max-width: 960px;
+  margin: 0 auto 20px;
+  padding: 0 24px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.screen-btn {
+  font-size: 13px; font-weight: 500; padding: 8px 18px;
+  border-radius: var(--radius-sm); border: 1px solid var(--portal-border);
+  background: var(--portal-white); color: var(--portal-text-body);
+  cursor: pointer; transition: all .15s; font-family: inherit;
+}
+.screen-btn:hover:not(.active) { background: var(--portal-gray-bg); }
+.screen-btn.active {
+  background: var(--portal-green); color: white; border-color: var(--portal-green);
+}
+
+/* ---- Screen containers ---- */
+.screen-wrap {
+  max-width: 960px;
+  margin: 0 auto 32px;
+  padding: 0 24px;
+  display: none;
+}
+.screen-wrap.active { display: block; }
+
+.screen-meta {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.screen-number {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--portal-green); color: white;
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.screen-title { font-size: 18px; font-weight: 700; color: var(--portal-text-heading); }
+.screen-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+}
+.screen-badge.portal { background: var(--portal-green-light); color: var(--portal-green); }
+.screen-badge.mkt { background: #F1F5F9; color: var(--mkt-black); }
+
+/* ---- Wireframe chrome ---- */
+.wire {
+  border: 1px solid var(--portal-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--portal-white);
+}
+
+/* Portal nav bar */
+.wire-nav-portal {
+  background: var(--portal-green);
+  padding: 0 20px;
+  height: 48px;
+  display: flex; align-items: center; gap: 12px;
+  color: white; font-size: 13px; font-weight: 600;
+}
+.wire-nav-portal .logo {
+  font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+}
+.wire-nav-portal .program {
+  font-size: 11px; font-weight: 400; opacity: .8; margin-left: auto;
+}
+
+/* Marketplace nav bar */
+.wire-nav-mkt {
+  background: var(--mkt-black);
+  padding: 0 20px;
+  height: 48px;
+  display: flex; align-items: center; gap: 12px;
+  color: white; font-size: 13px; font-weight: 600;
+}
+.wire-nav-mkt .logo {
+  font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+}
+.wire-nav-mkt .balance {
+  margin-left: auto; font-size: 12px; font-weight: 400;
+  display: flex; align-items: center; gap: 6px;
+}
+.wire-nav-mkt .balance-amount {
+  border: 1px solid var(--mkt-green-price);
+  border-radius: 4px; padding: 2px 8px;
+  color: var(--mkt-green-price); font-weight: 600; font-size: 12px;
+}
+
+/* Portal layout: sidebar + main */
+.wire-portal-layout {
+  display: flex; min-height: 460px;
+}
+.wire-sidebar {
+  width: 200px; border-right: 1px solid var(--portal-border);
+  padding: 20px 16px; flex-shrink: 0;
+}
+.wire-sidebar .greeting {
+  font-size: 14px; font-weight: 700; color: var(--portal-text-heading);
+  margin-bottom: 20px;
+}
+.sidebar-item {
+  font-size: 13px; color: var(--portal-text-body); padding: 8px 10px;
+  border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; gap: 8px;
+  margin-bottom: 2px; transition: background .15s;
+}
+.sidebar-item:hover { background: var(--portal-gray-bg); }
+.sidebar-item.active {
+  font-weight: 700; color: var(--portal-green);
+  background: var(--portal-green-light);
+}
+.sidebar-icon {
+  width: 18px; height: 18px; border-radius: 4px;
+  background: var(--portal-border); flex-shrink: 0;
+}
+.sidebar-item.active .sidebar-icon { background: var(--portal-green); opacity: .3; }
+
+.wire-main { flex: 1; padding: 24px; background: var(--portal-gray-bg); }
+.wire-main-white { flex: 1; padding: 24px; }
+
+/* Marketplace layout: full width */
+.wire-mkt-body { padding: 24px; }
+
+/* ---- Content components ---- */
+
+/* Placeholder */
+.ph {
+  background: var(--portal-gray-bg); border: 1px dashed var(--portal-border);
+  border-radius: var(--radius-md); padding: 14px 16px;
+  color: var(--portal-text-muted); font-size: 13px;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.ph-icon {
+  width: 20px; height: 20px; border-radius: 4px;
+  background: var(--portal-border); flex-shrink: 0;
+}
+
+/* Nudge card */
+.nudge {
+  border: 2px solid var(--portal-green);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  position: relative;
+  background: var(--portal-green-light);
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+.nudge:hover { box-shadow: 0 2px 8px rgba(43,110,79,.12); }
+.nudge-mkt {
+  border: 2px solid var(--mkt-blue);
+  background: #EBF5FF;
+}
+.nudge-mkt:hover { box-shadow: 0 2px 8px rgba(33,150,243,.12); }
+.anno-label {
+  position: absolute; top: -10px; right: 14px;
+  font-size: 10px; font-weight: 700; padding: 2px 10px;
+  border-radius: 4px; background: var(--anno-bg);
+  color: var(--anno-text); border: 1px solid var(--anno-border);
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+.nudge-title {
+  font-size: 14px; font-weight: 600;
+  color: var(--portal-text-heading); margin-bottom: 4px;
+}
+.nudge-desc {
+  font-size: 13px; color: var(--portal-text-body); margin-bottom: 10px;
+}
+.nudge-cta {
+  font-size: 13px; color: var(--portal-link); font-weight: 500;
+  text-decoration: none; cursor: pointer;
+}
+.nudge-cta:hover { text-decoration: underline; }
+
+/* Tags */
+.tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag {
+  font-size: 12px; font-weight: 600; padding: 4px 12px;
+  border-radius: var(--radius-pill); border: 1px solid var(--portal-border);
+  background: var(--portal-white); color: var(--portal-text-label);
+}
+.tag.matched {
+  background: var(--portal-green-light); color: var(--portal-green);
+  border-color: var(--portal-green);
+}
+.tag.filter-active {
+  background: var(--portal-green); color: white;
+  border-color: var(--portal-green);
+}
+
+/* Student switcher */
+.switcher {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--portal-border);
+}
+.switcher-label { font-size: 13px; color: var(--portal-text-label); font-weight: 500; }
+.switcher-select {
+  font-size: 13px; padding: 6px 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--portal-border); background: var(--portal-white);
+  color: var(--portal-text-heading); font-family: inherit; font-weight: 600;
+}
+.profile-badge {
+  font-size: 11px; font-weight: 600; padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--status-approved-bg); color: #16A34A;
+}
+
+/* Rec group card */
+.rec-group {
+  border: 1px solid var(--portal-border); border-radius: var(--radius-md);
+  padding: 18px 20px; margin-bottom: 10px;
+  background: var(--portal-white); cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.rec-group:hover { border-color: var(--portal-green); box-shadow: 0 1px 6px rgba(43,110,79,.08); }
+.rec-group-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
+}
+.rec-group-title { font-size: 16px; font-weight: 600; color: var(--portal-text-heading); }
+.rec-group-count { font-size: 13px; color: var(--portal-link); font-weight: 500; }
+.rec-group-sub { font-size: 13px; color: var(--portal-text-body); margin-bottom: 12px; }
+
+/* Vendor cards */
+.vendor-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+.vendor-card {
+  flex: 0 0 152px; border: 1px solid var(--portal-border);
+  border-radius: var(--radius-md); padding: 12px;
+  background: var(--portal-white); transition: border-color .15s;
+}
+.vendor-card:hover { border-color: var(--portal-green); }
+.vendor-card.highlighted { border-color: var(--portal-green); border-width: 2px; }
+.vendor-thumb {
+  width: 100%; height: 56px; background: var(--portal-gray-bg);
+  border-radius: 4px; margin-bottom: 8px;
+}
+.vendor-thumb.highlighted { background: var(--portal-green-light); }
+.vendor-name { font-size: 13px; font-weight: 600; color: var(--portal-text-heading); margin-bottom: 2px; }
+.vendor-cat { font-size: 12px; color: var(--portal-text-muted); }
+
+/* Category list items */
+.cat-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border: 1px solid var(--portal-border);
+  border-radius: var(--radius-md); margin-bottom: 6px;
+  background: var(--portal-white); transition: border-color .15s;
+}
+.cat-item:hover { border-color: var(--portal-green); }
+.cat-icon {
+  width: 40px; height: 40px; background: var(--portal-gray-bg);
+  border-radius: var(--radius-md); flex-shrink: 0;
+}
+.cat-icon.highlighted { background: var(--portal-green-light); }
+.cat-name { font-size: 14px; font-weight: 600; color: var(--portal-text-heading); }
+.cat-count { font-size: 12px; color: var(--portal-text-muted); }
+.highlighted-tag {
+  font-size: 11px; font-weight: 600; padding: 3px 10px;
+  border-radius: var(--radius-pill); margin-left: auto; flex-shrink: 0;
+  background: var(--portal-green-light); color: var(--portal-green);
+}
+
+/* Section label */
+.section-label {
+  font-size: 12px; font-weight: 700; color: var(--portal-text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px; margin: 18px 0 10px;
+}
+
+/* Breadcrumb */
+.breadcrumb { font-size: 13px; color: var(--portal-text-muted); margin-bottom: 16px; }
+.breadcrumb a { color: var(--portal-link); text-decoration: none; cursor: pointer; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* View all link */
+.view-all {
+  font-size: 13px; color: var(--portal-link); font-weight: 500;
+  cursor: pointer; margin-top: 10px;
+}
+.view-all:hover { text-decoration: underline; }
+
+/* Portal button styles */
+.btn-portal-primary {
+  display: inline-block; background: var(--portal-green-dark); color: white;
+  font-size: 13px; font-weight: 600; padding: 8px 20px;
+  border-radius: var(--radius-sm); border: none; cursor: pointer;
+  font-family: inherit; transition: opacity .15s;
+}
+.btn-portal-primary:hover { opacity: .9; }
+.btn-portal-outline {
+  display: inline-block; background: white;
+  color: var(--portal-green); font-size: 13px; font-weight: 600;
+  padding: 8px 20px; border-radius: var(--radius-sm);
+  border: 1px solid var(--portal-green); cursor: pointer;
+  font-family: inherit; transition: background .15s;
+}
+.btn-portal-outline:hover { background: var(--portal-green-light); }
+
+/* Marketplace button styles */
+.btn-mkt-blue {
+  display: inline-block; background: var(--mkt-blue); color: white;
+  font-size: 13px; font-weight: 700; padding: 8px 24px;
+  border-radius: 20px; border: none; cursor: pointer;
+  font-family: inherit; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* Annotation / design note */
+.design-note {
+  font-size: 13px; color: var(--portal-text-body);
+  padding: 12px 16px; margin-top: 14px;
+  border-left: 3px solid var(--portal-green);
+  background: var(--portal-green-light);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.design-note strong { color: var(--portal-text-heading); }
+
+/* Ghost / faded */
+.ghost { opacity: .35; pointer-events: none; }
+
+/* Disclaimer */
+.disclaimer-bar {
+  font-size: 12px; color: var(--portal-text-muted); font-style: italic;
+  padding: 10px 16px; background: var(--portal-gray-bg);
+  border-top: 1px solid var(--portal-border);
+}
+
+/* Print friendly */
+@media print {
+  body { background: white; }
+  .screen-nav, .flow-strip { display: none; }
+  .screen-wrap { display: block !important; page-break-inside: avoid; margin-bottom: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======== PAGE HEADER ======== -->
+<div class="page-header">
+  <h1>Recommendation Playbook Wireframes</h1>
+  <p class="subtitle">Low-fidelity wireframe flow for vendor and category recommendations in the Odyssey parent experience. Covers 3 contextual nudge points and 2 standalone pages across Portal and Marketplace surfaces.</p>
+</div>
+
+<!-- ======== SPEC BAR ======== -->
+<div class="spec-bar">
+  <div class="spec-item"><div class="spec-label">Curation</div><div class="spec-value">Odyssey platform team</div></div>
+  <div class="spec-item"><div class="spec-label">Entry points</div><div class="spec-value">Page + contextual nudges</div></div>
+  <div class="spec-item"><div class="spec-label">Targeting</div><div class="spec-value">Profile + manual browse</div></div>
+  <div class="spec-item"><div class="spec-label">Depth</div><div class="spec-value">Category + specific vendors</div></div>
+  <div class="spec-item"><div class="spec-label">State config</div><div class="spec-value">None (platform-wide)</div></div>
+  <div class="spec-item"><div class="spec-label">Trust frame</div><div class="spec-value">Editorial / informational</div></div>
+  <div class="spec-item"><div class="spec-label">Page IA</div><div class="spec-value">By need / profile tag</div></div>
+  <div class="spec-item"><div class="spec-label">Multi-student</div><div class="spec-value">Yes, student switcher</div></div>
+</div>
+
+<!-- ======== FLOW DIAGRAM ======== -->
+<div class="flow-strip">
+  <div class="flow-inner">
+    <h3>Navigation flow</h3>
+    <div class="flow-row">
+      <span class="flow-node portal" onclick="show(0)">Dashboard nudge</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="flow-node portal" onclick="show(2)">Recommendations page</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="flow-node portal" onclick="show(3)">Group detail</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="flow-node mkt" onclick="show(4)">Category detail</span>
+    </div>
+    <div class="flow-row">
+      <span class="flow-node mkt" onclick="show(1)">Marketplace nudge</span>
+      <span class="flow-arrow">&rarr;</span>
+      <span class="flow-node portal" onclick="show(2)">Recommendations page</span>
+      <span class="flow-arrow" style="margin-left:2px">or &rarr;</span>
+      <span class="flow-node mkt" onclick="show(4)">Category detail</span>
+    </div>
+    <div class="flow-legend">
+      <span><span class="flow-legend-dot" style="background:var(--portal-green-light);border:1px solid var(--portal-green)"></span> Portal surface</span>
+      <span><span class="flow-legend-dot" style="background:#F1F5F9;border:1px solid var(--mkt-black)"></span> Marketplace surface</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======== SCREEN NAV ======== -->
+<div class="screen-nav" id="nav">
+  <button class="screen-btn active" onclick="show(0)">1. Student dashboard</button>
+  <button class="screen-btn" onclick="show(1)">2. Marketplace landing</button>
+  <button class="screen-btn" onclick="show(2)">3. Recommendations page</button>
+  <button class="screen-btn" onclick="show(3)">4. Group detail</button>
+  <button class="screen-btn" onclick="show(4)">5. Category detail</button>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- SCREEN 1: STUDENT DASHBOARD (Portal)                             -->
+<!-- ================================================================ -->
+<div class="screen-wrap active" id="s0">
+  <div class="screen-meta">
+    <div class="screen-number">1</div>
+    <span class="screen-title">Student Dashboard</span>
+    <span class="screen-badge portal">Portal</span>
+  </div>
+  <div class="wire">
+    <div class="wire-nav-portal">
+      <span class="logo">ODYSSEY</span>
+      <span class="program">TEXAS EDUCATION FREEDOM ACCOUNTS</span>
+    </div>
+    <div class="wire-portal-layout">
+      <div class="wire-sidebar">
+        <div class="greeting">Welcome Sarah!</div>
+        <div class="sidebar-item active"><div class="sidebar-icon"></div> Dashboard</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Wallet</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Student Profiles</div>
+        <div class="sidebar-item" style="margin-top:auto;border-top:1px solid var(--portal-border);padding-top:12px"><div class="sidebar-icon"></div> Profile</div>
+      </div>
+      <div class="wire-main">
+        <div style="font-size:22px;font-weight:700;color:var(--portal-text-heading);margin-bottom:20px">Welcome to your student dashboard</div>
+
+        <!-- Student card: Emma -->
+        <div style="background:var(--portal-white);border:1px solid var(--portal-border);border-radius:var(--radius-md);padding:20px;margin-bottom:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div>
+              <span style="font-size:16px;font-weight:600;color:var(--portal-text-heading)">Emma R.</span>
+              <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--radius-pill);background:var(--status-approved-bg);color:var(--status-approved-text);margin-left:8px">approved</span>
+            </div>
+            <span style="font-size:12px;color:var(--portal-text-muted)">Grade 2</span>
+          </div>
+          <div class="ph" style="margin-bottom:8px"><div class="ph-icon"></div> Available Balance: $4,200.00</div>
+          <div class="ph" style="margin-bottom:14px"><div class="ph-icon"></div> Recent transactions (3)</div>
+
+          <!-- NUDGE -->
+          <div class="nudge" onclick="show(2)">
+            <div class="anno-label">Nudge</div>
+            <div class="nudge-title">Explore recommendations for Emma</div>
+            <p class="nudge-desc">Families with students like Emma often explore these categories. Curated by the Odyssey team based on common needs for K-3 learners.</p>
+            <div class="tag-row">
+              <span class="tag matched">K-3 learners</span>
+              <span class="tag">IEP/504</span>
+            </div>
+            <span class="nudge-cta">View all recommendations &rarr;</span>
+          </div>
+        </div>
+
+        <div class="ph"><div class="ph-icon"></div> Upcoming deadlines</div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">Profile tags (K-3, IEP/504) auto-populated from student profile. Fallback: generic "Browse recommendations" CTA if no profile data.</div>
+  </div>
+  <div class="design-note"><strong>Design note:</strong> Nudge sits inside the student card to inherit the per-student context. Tags are pulled from the student's profile fields (grade, IEP status, diagnosed needs). If no profile data exists, the nudge degrades to a simple "Browse the recommendation playbook" link without tags.</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- SCREEN 2: MARKETPLACE LANDING (Marketplace)                      -->
+<!-- ================================================================ -->
+<div class="screen-wrap" id="s1">
+  <div class="screen-meta">
+    <div class="screen-number">2</div>
+    <span class="screen-title">Marketplace Landing</span>
+    <span class="screen-badge mkt">Marketplace</span>
+  </div>
+  <div class="wire">
+    <div class="wire-nav-mkt">
+      <span class="logo">ODYSSEY</span>
+      <div class="balance">
+        Available Balance:
+        <span class="balance-amount">$4,200.00</span>
+      </div>
+    </div>
+    <div class="wire-mkt-body">
+
+      <!-- Nudge section -->
+      <div class="nudge nudge-mkt" style="cursor:default">
+        <div class="anno-label">Nudge section</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:15px;font-weight:700;color:var(--mkt-text-heading)">RECOMMENDED FOR EMMA</span>
+          <span class="nudge-cta" onclick="show(2)" style="color:var(--mkt-blue)">See all &rarr;</span>
+        </div>
+        <p style="font-size:13px;color:var(--mkt-text-body);margin-bottom:14px">Categories families with K-3 learners commonly explore</p>
+        <div class="vendor-row">
+          <div class="vendor-card" onclick="show(4)" style="cursor:pointer">
+            <div class="vendor-thumb"></div>
+            <div class="vendor-name">Tutoring services</div>
+            <div class="vendor-cat">12 vendors</div>
+          </div>
+          <div class="vendor-card">
+            <div class="vendor-thumb"></div>
+            <div class="vendor-name">Reading programs</div>
+            <div class="vendor-cat">8 vendors</div>
+          </div>
+          <div class="vendor-card">
+            <div class="vendor-thumb"></div>
+            <div class="vendor-name">Educational materials</div>
+            <div class="vendor-cat">23 vendors</div>
+          </div>
+          <div class="vendor-card ghost">
+            <div class="vendor-thumb"></div>
+            <div class="vendor-name">+4 more</div>
+            <div class="vendor-cat">&nbsp;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">All categories</div>
+      <div class="cat-item">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name">Tutoring services</div><div class="cat-count">42 vendors</div></div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name">Curriculum & textbooks</div><div class="cat-count">31 vendors</div></div>
+      </div>
+      <div class="cat-item ghost">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name" style="color:var(--portal-text-muted)">... more categories</div></div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">Marketplace uses all-caps headings and the black top bar per design system. Nudge section appears above the full category list. Clicking a category opens the category detail page (screen 5).</div>
+  </div>
+  <div class="design-note"><strong>Design note:</strong> The "Recommended for Emma" heading follows marketplace typography (all-caps, bold). The nudge card border uses marketplace blue (#2196F3) to align with the marketplace CTA palette. "See all" links to the standalone recommendations page (portal surface).</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- SCREEN 3: RECOMMENDATIONS PAGE (Portal)                          -->
+<!-- ================================================================ -->
+<div class="screen-wrap" id="s2">
+  <div class="screen-meta">
+    <div class="screen-number">3</div>
+    <span class="screen-title">Recommendations Page</span>
+    <span class="screen-badge portal">Portal</span>
+  </div>
+  <div class="wire">
+    <div class="wire-nav-portal">
+      <span class="logo">ODYSSEY</span>
+      <span class="program">TEXAS EDUCATION FREEDOM ACCOUNTS</span>
+    </div>
+    <div class="wire-portal-layout">
+      <div class="wire-sidebar">
+        <div class="greeting">Welcome Sarah!</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Dashboard</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Wallet</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Student Profiles</div>
+        <div class="sidebar-item active"><div class="sidebar-icon"></div> Recommendations</div>
+        <div class="sidebar-item" style="margin-top:auto;border-top:1px solid var(--portal-border);padding-top:12px"><div class="sidebar-icon"></div> Profile</div>
+      </div>
+      <div class="wire-main">
+        <div style="font-size:22px;font-weight:700;color:var(--portal-text-heading);margin-bottom:6px">Recommendations</div>
+        <p style="font-size:13px;color:var(--portal-text-body);margin-bottom:20px">Families with students like yours often explore these categories and vendors. Curated by the Odyssey team.</p>
+
+        <div class="switcher">
+          <span class="switcher-label">Showing for:</span>
+          <select class="switcher-select">
+            <option>Emma R. (Grade 2)</option>
+            <option>Jake R. (Grade 5)</option>
+          </select>
+          <span class="profile-badge">Profile-matched</span>
+        </div>
+
+        <div class="tag-row" style="margin-bottom:18px">
+          <span style="font-size:12px;color:var(--portal-text-label);font-weight:500;margin-right:4px">Filter:</span>
+          <span class="tag filter-active">All</span>
+          <span class="tag">K-3 learners</span>
+          <span class="tag">IEP/504</span>
+          <span class="tag">Autism spectrum</span>
+          <span class="tag">Gifted</span>
+          <span class="tag">English learner</span>
+        </div>
+
+        <!-- Group 1 -->
+        <div class="rec-group" onclick="show(3)">
+          <div class="rec-group-header">
+            <span class="rec-group-title">For K-3 learners</span>
+            <span class="rec-group-count">5 categories, 14 vendors &rsaquo;</span>
+          </div>
+          <p class="rec-group-sub">Foundational learning resources for early elementary students</p>
+          <div class="vendor-row">
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">Reading programs</div><div class="vendor-cat">8 vendors</div></div>
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">Math tutoring</div><div class="vendor-cat">6 vendors</div></div>
+            <div class="vendor-card ghost"><div class="vendor-thumb"></div><div class="vendor-name">+3 categories</div><div class="vendor-cat">&nbsp;</div></div>
+          </div>
+        </div>
+
+        <!-- Group 2 -->
+        <div class="rec-group">
+          <div class="rec-group-header">
+            <span class="rec-group-title">For autistic learners</span>
+            <span class="rec-group-count">4 categories, 11 vendors &rsaquo;</span>
+          </div>
+          <p class="rec-group-sub">Specialized services and adaptive resources for students on the autism spectrum</p>
+          <div class="vendor-row">
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">Speech therapy</div><div class="vendor-cat">5 vendors</div></div>
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">Adaptive tech</div><div class="vendor-cat">4 vendors</div></div>
+            <div class="vendor-card ghost"><div class="vendor-thumb"></div><div class="vendor-name">+2 categories</div><div class="vendor-cat">&nbsp;</div></div>
+          </div>
+        </div>
+
+        <!-- Group 3 -->
+        <div class="rec-group" style="opacity:.55;cursor:default">
+          <div class="rec-group-header">
+            <span class="rec-group-title">For gifted learners</span>
+            <span class="rec-group-count">3 categories, 9 vendors &rsaquo;</span>
+          </div>
+          <p class="rec-group-sub">Advanced and enrichment resources</p>
+        </div>
+
+        <div class="rec-group ghost" style="cursor:default">
+          <span class="rec-group-title" style="color:var(--portal-text-muted)">... additional groups</span>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">Student switcher changes all recommendations. "Profile-matched" badge shows auto-targeting. Filter tags enable manual browsing. Groups organized by need/profile tag.</div>
+  </div>
+  <div class="design-note"><strong>Design note:</strong> "Recommendations" appears as a new sidebar nav item in the portal. The page follows the standard portal layout (sidebar + content area). Switching students reloads all recommendation groups. The filter row allows parents to manually browse groups beyond their student's auto-matched tags.</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- SCREEN 4: RECOMMENDATION GROUP DETAIL (Portal)                   -->
+<!-- ================================================================ -->
+<div class="screen-wrap" id="s3">
+  <div class="screen-meta">
+    <div class="screen-number">4</div>
+    <span class="screen-title">Recommendation Group Detail</span>
+    <span class="screen-badge portal">Portal</span>
+  </div>
+  <div class="wire">
+    <div class="wire-nav-portal">
+      <span class="logo">ODYSSEY</span>
+      <span class="program">TEXAS EDUCATION FREEDOM ACCOUNTS</span>
+    </div>
+    <div class="wire-portal-layout">
+      <div class="wire-sidebar">
+        <div class="greeting">Welcome Sarah!</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Dashboard</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Wallet</div>
+        <div class="sidebar-item"><div class="sidebar-icon"></div> Student Profiles</div>
+        <div class="sidebar-item active"><div class="sidebar-icon"></div> Recommendations</div>
+      </div>
+      <div class="wire-main">
+        <div class="breadcrumb"><a onclick="show(2)">Recommendations</a> &gt; For K-3 learners</div>
+
+        <div class="switcher">
+          <span class="switcher-label">Showing for:</span>
+          <select class="switcher-select"><option>Emma R. (Grade 2)</option></select>
+        </div>
+
+        <div style="font-size:20px;font-weight:700;color:var(--portal-text-heading);margin-bottom:4px">For K-3 learners</div>
+        <p style="font-size:14px;color:var(--portal-text-body);margin-bottom:6px">Foundational learning resources for early elementary students</p>
+        <p style="font-size:12px;color:var(--portal-text-muted);font-style:italic;margin-bottom:20px">Families with students in grades K-3 commonly explore these. This is not an endorsement of any vendor.</p>
+
+        <div class="section-label">Recommended categories</div>
+
+        <!-- Category 1 -->
+        <div class="rec-group" onclick="show(4)">
+          <span class="rec-group-title" style="font-size:15px">Reading programs</span>
+          <p class="rec-group-sub">Phonics, fluency, and comprehension tools for early readers</p>
+          <div class="section-label" style="margin-top:8px;font-size:11px">Highlighted vendors</div>
+          <div class="vendor-row">
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">ReadRight K-3</div><div class="vendor-cat">Phonics program</div></div>
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">StorySteps</div><div class="vendor-cat">Reading fluency</div></div>
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">BookBuddy</div><div class="vendor-cat">Comprehension</div></div>
+          </div>
+          <div class="view-all">View all 8 vendors in reading programs &rarr;</div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="rec-group" style="cursor:default">
+          <span class="rec-group-title" style="font-size:15px">Math tutoring</span>
+          <p class="rec-group-sub">One-on-one and group math support for foundational skills</p>
+          <div class="section-label" style="margin-top:8px;font-size:11px">Highlighted vendors</div>
+          <div class="vendor-row">
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">MathMinds</div><div class="vendor-cat">1-on-1 tutoring</div></div>
+            <div class="vendor-card"><div class="vendor-thumb"></div><div class="vendor-name">NumberSense</div><div class="vendor-cat">Group classes</div></div>
+          </div>
+          <div class="view-all">View all 6 vendors in math tutoring &rarr;</div>
+        </div>
+
+        <div class="rec-group ghost" style="cursor:default">
+          <span class="rec-group-title" style="color:var(--portal-text-muted)">+ 3 more categories (Educational materials, Art & music, Physical education)</span>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">Editorial disclaimer visible at top. "View all" links to the full marketplace category page (screen 5). Highlighted vendors are Odyssey team picks, not algorithmic.</div>
+  </div>
+  <div class="design-note"><strong>Design note:</strong> Breadcrumb uses the portal convention (> separator, green links). The editorial disclaimer ("This is not an endorsement") is critical for liability framing. "View all" transitions the user from Portal to Marketplace surface.</div>
+</div>
+
+
+<!-- ================================================================ -->
+<!-- SCREEN 5: CATEGORY DETAIL WITH NUDGE (Marketplace)               -->
+<!-- ================================================================ -->
+<div class="screen-wrap" id="s4">
+  <div class="screen-meta">
+    <div class="screen-number">5</div>
+    <span class="screen-title">Category Detail Page</span>
+    <span class="screen-badge mkt">Marketplace</span>
+  </div>
+  <div class="wire">
+    <div class="wire-nav-mkt">
+      <span class="logo">ODYSSEY</span>
+      <div class="balance">
+        Available Balance:
+        <span class="balance-amount">$4,200.00</span>
+      </div>
+    </div>
+    <div class="wire-mkt-body">
+      <div class="breadcrumb" style="color:var(--mkt-text-muted)"><a style="color:var(--mkt-text-muted)">Home</a> / <a style="color:var(--mkt-text-muted)">Categories</a> / Reading programs</div>
+
+      <div style="font-size:22px;font-weight:700;color:var(--mkt-text-heading);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:4px">Reading Programs</div>
+      <p style="font-size:13px;color:var(--mkt-text-muted);margin-bottom:18px">8 approved vendors</p>
+
+      <!-- Nudge within category -->
+      <div class="nudge nudge-mkt" style="cursor:default">
+        <div class="anno-label">Nudge</div>
+        <div class="nudge-title">Commonly explored by K-3 families</div>
+        <p class="nudge-desc">These vendors are frequently used by families with students in grades K-3. Based on Odyssey team curation.</p>
+        <div class="vendor-row" style="margin-bottom:4px">
+          <div class="vendor-card highlighted">
+            <div class="vendor-thumb highlighted"></div>
+            <div class="vendor-name">ReadRight K-3</div>
+            <div class="vendor-cat">Phonics program</div>
+          </div>
+          <div class="vendor-card highlighted">
+            <div class="vendor-thumb highlighted"></div>
+            <div class="vendor-name">StorySteps</div>
+            <div class="vendor-cat">Reading fluency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">All vendors in this category</div>
+      <div class="cat-item">
+        <div class="cat-icon highlighted"></div>
+        <div style="flex:1"><div class="cat-name">ReadRight K-3</div><div class="cat-count">Phonics program, Ages 4-8</div></div>
+        <span class="highlighted-tag">Highlighted</span>
+      </div>
+      <div class="cat-item">
+        <div class="cat-icon highlighted"></div>
+        <div style="flex:1"><div class="cat-name">StorySteps</div><div class="cat-count">Reading fluency, Ages 5-9</div></div>
+        <span class="highlighted-tag">Highlighted</span>
+      </div>
+      <div class="cat-item">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name">LitLeap</div><div class="cat-count">Comprehension, Ages 6-12</div></div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name">PhonicsFirst</div><div class="cat-count">Phonics, Ages 3-7</div></div>
+      </div>
+      <div class="cat-item">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name">WordWorks</div><div class="cat-count">Vocabulary, Ages 5-10</div></div>
+      </div>
+      <div class="cat-item ghost">
+        <div class="cat-icon"></div>
+        <div><div class="cat-name" style="color:var(--mkt-text-muted)">... 3 more vendors</div></div>
+      </div>
+    </div>
+    <div class="disclaimer-bar">Highlighted vendors appear in the nudge card above the full list AND get a "Highlighted" tag inline. All vendors remain browsable. Nudge framing stays editorial ("commonly explored by").</div>
+  </div>
+  <div class="design-note"><strong>Design note:</strong> Marketplace surface uses the black nav, all-caps headings, and / breadcrumb separator per design system. Highlighted vendors use the portal green accent (not marketplace blue) to visually connect back to the recommendation system. The full vendor list is never filtered or reordered by recommendation status.</div>
+</div>
+
+
+<script>
+function show(i) {
+  document.querySelectorAll('.screen-wrap').forEach(function(s, idx) {
+    s.classList.toggle('active', idx === i);
+  });
+  document.querySelectorAll('.screen-btn').forEach(function(b, idx) {
+    b.classList.toggle('active', idx === i);
+  });
+  window.scrollTo({ top: document.getElementById('nav').offsetTop - 16, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
